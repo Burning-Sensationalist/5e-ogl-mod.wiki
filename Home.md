@@ -1423,11 +1423,15 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                                 <select name="attr_toolattr_base">
                                     <option value="@{strength_mod}" selected="selected" data-i18n="strength-u">STRENGTH</option>
                                     <option value="@{dexterity_mod}" data-i18n="dexterity-u">DEXTERITY</option>
+									<option value="@{alacrity_mod}" data-i18n="alacrity-u">ALACRITY</option>
                                     <option value="@{constitution_mod}" data-i18n="constitution-u">CONSTITUTION</option>
                                     <option value="@{intelligence_mod}" data-i18n="intelligence-u">INTELLIGENCE</option>
                                     <option value="@{wisdom_mod}" data-i18n="wisdom-u">WISDOM</option>
+									<option value="@{sanity_mod}" data-i18n="sanity-u">SANITY</option>
                                     <option value="@{charisma_mod}" data-i18n="charisma-u">CHARISMA</option>
-                                    <option value="?{Attribute?|Strength,@{strength_mod}|Dexterity,@{dexterity_mod}|Constitution,@{constitution_mod}|Intelligence,@{intelligence_mod}|Wisdom,@{wisdom_mod}|Charisma,@{charisma_mod}}" data-i18n="query-attr-u">QUERY ATTRIBUTE</option>
+									<option value="@{appeal_mod}" data-i18n="appeal-u">APPEAL</option>
+									<option value="@{reputation_mod}" data-i18n="reputation-u">REPUTATION</option>
+                                    <option value="?{Attribute?|Strength,@{strength_mod}|Dexterity,@{dexterity_mod}|Alacrity,@{alacrity_mod}|Constitution,@{constitution_mod}|Intelligence,@{intelligence_mod}|Wisdom,@{wisdom_mod}|Sanity,@{sanity_mod}|Charisma,@{charisma_mod|Appeal,@{appeal_mod}|Reputation,@{repuation_mod}}}" data-i18n="query-attr-u">QUERY ATTRIBUTE</option>
                                 </select>
                                 <span data-i18n="mods:-u">MODS:</span>
                                 <input type="text" class="num" name="attr_tool_mod" title="@{tool_mod}" value="0">
@@ -4065,10 +4069,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         <option value="0*" data-i18n="none-u">NONE</option>
                         <option value="@{strength_mod}+" data-i18n="strength-u">STRENGTH</option>
                         <option value="@{dexterity_mod}+" data-i18n="dexterity-u">DEXTERITY</option>
+						<option value="@{alacrity_mod}+" data-i18n="alacrity-u">ALACRITY</option>
                         <option value="@{constitution_mod}+" data-i18n="constitution-u">CONSTITUTION</option>
                         <option value="@{intelligence_mod}+" data-i18n="intelligence-u">INTELLIGENCE</option>
                         <option value="@{wisdom_mod}+" data-i18n="wisdom-u">WISDOM</option>
+						<option value="@{sanity_mod}+" data-i18n="sanity-u">SANITY</option>
                         <option value="@{charisma_mod}+" data-i18n="charisma-u">CHARISMA</option>
+						<option value="@{appeal_mod}+" data-i18n="appeal-u">APPEAL</option>
+						<option value="@{reputation_mod}+" data-i18n="reputation-u">REPUTATION</option>
                     </select>
                 </div>
                 <div class="row">
@@ -4091,6 +4099,10 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                     <input type="checkbox" name="attr_cust_dexterity_save_prof" value="(@{pb})">
                     <span data-i18n="dexterity">Dexterity</span>
                 </div>
+				<div class="row">
+                    <input type="checkbox" name="attr_cust_alacrity_save_prof" value="(@{pb})">
+                    <span data-i18n="alacrity">Alacrity</span>
+                </div>
                 <div class="row">
                     <input type="checkbox" name="attr_cust_constitution_save_prof" value="(@{pb})">
                     <span data-i18n="constitution">Constitution</span>
@@ -4103,9 +4115,21 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                     <input type="checkbox" name="attr_cust_wisdom_save_prof" value="(@{pb})">
                     <span data-i18n="wisdom">Wisdom</span>
                 </div>
+				<div class="row">
+                    <input type="checkbox" name="attr_cust_sanity_save_prof" value="(@{pb})">
+                    <span data-i18n="sanity">Sanity</span>
+                </div>
                 <div class="row">
                     <input type="checkbox" name="attr_cust_charisma_save_prof" value="(@{pb})">
                     <span data-i18n="charisma">Charisma</span>
+                </div>
+				<div class="row">
+                    <input type="checkbox" name="attr_cust_appeal_save_prof" value="(@{pb})">
+                    <span data-i18n="appeal">Appeal</span>
+                </div>
+				<div class="row">
+                    <input type="checkbox" name="attr_cust_reputation_save_prof" value="(@{pb})">
+                    <span data-i18n="reputation">Reputation</span>
                 </div>
                 <div class="row title">
                     <span data-i18n="cust-class-opts">CUSTOM CLASS OPTIONS</span>
@@ -4169,6 +4193,10 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                     <span data-i18n="dexterity-u">DEXTERITY</span>
                     <span>+</span><input type="text" class="num" name="attr_dexterity_bonus" value="0" placeholder="0" title="@{dexterity_bonus}">
                 </div>
+				<div class="row skill">
+                    <span data-i18n="alacrity-u">ALACRITY</span>
+                    <span>+</span><input type="text" class="num" name="attr_alacrity_bonus" value="0" placeholder="0" title="@{alacrity_bonus}">
+                </div>
                 <div class="row skill">
                     <span data-i18n="constitution-u">CONSTITUTION</span>
                     <span>+</span><input type="text" class="num" name="attr_constitution_bonus" value="0" placeholder="0" title="@{constitution_bonus}">
@@ -4181,9 +4209,21 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                     <span data-i18n="wisdom-u">WISDOM</span>
                     <span>+</span><input type="text" class="num" name="attr_wisdom_bonus" value="0" placeholder="0" title="@{wisdom_bonus}">
                 </div>
+				<div class="row skill">
+                    <span data-i18n="sanity-u">SANITY</span>
+                    <span>+</span><input type="text" class="num" name="attr_sanity_bonus" value="0" placeholder="0" title="@{sanity_bonus}">
+                </div>
                 <div class="row skill">
                     <span data-i18n="charisma-u">CHARISMA</span>
                     <span>+</span><input type="text" class="num" name="attr_charisma_bonus" value="0" placeholder="0" title="@{charisma_bonus}">
+                </div>
+				<div class="row skill">
+                    <span data-i18n="appeal-u">APPEAL</span>
+                    <span>+</span><input type="text" class="num" name="attr_appeal_bonus" value="0" placeholder="0" title="@{appeal_bonus}">
+                </div>
+				<div class="row skill">
+                    <span data-i18n="reputation-u">REPUTATION</span>
+                    <span>+</span><input type="text" class="num" name="attr_reputation_bonus" value="0" placeholder="0" title="@{reputation_bonus}">
                 </div>
                 <div class="row">
                     <span data-i18n="initiative-mod:-u">INITIATIVE MODIFIER:</span>
@@ -4227,6 +4267,10 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         <option value="Intelligence" data-i18n="int-u">INT</option>
                         <option value="Wisdom" data-i18n="wis-u">WIS</option>
                         <option value="Charisma" data-i18n="cha-u">CHA</option>
+						<option value="Appeal" data-i18n="app-u">APP</option>
+						<option value="Reputation" data-i18n="cha-u">CHA</option>
+						<option value="Sanity" data-i18n="san-u">SAN</option>
+						<option value="Alacrity" data-i18n="alc-u">ALC</option>
                     </select>
                     <span>+</span>
                     <select name="attr_custom_ac_part2">
@@ -4237,6 +4281,10 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         <option value="Intelligence" data-i18n="int-u">INT</option>
                         <option value="Wisdom" data-i18n="wis-u">WIS</option>
                         <option value="Charisma" data-i18n="cha-u">CHA</option>
+						<option value="Appeal" data-i18n="app-u">APP</option>
+						<option value="Reputation" data-i18n="cha-u">CHA</option>
+						<option value="Sanity" data-i18n="san-u">SAN</option>
+						<option value="Alacrity" data-i18n="alc-u">ALC</option>
                     </select>
                 </div>
                 <div class="row title">
@@ -4252,7 +4300,11 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                     <span data-i18n="dexterity-save-u">Dexterity Save</span>
                     <span>+</span><input type="text" class="num" name="attr_dexterity_save_mod" value="0" placeholder="0" title="@{dexterity_save_mod}">
                 </div>
-                <div class="row skill">
+				<div class="row skill">
+                    <span data-i18n="alacrity-save-u">Alacrity Save</span>
+                    <span>+</span><input type="text" class="num" name="attr_alacrity_save_mod" value="0" placeholder="0" title="@{alacrity_save_mod}">
+                </div>
+				<div class="row skill">
                     <span data-i18n="constitution-save-u">Constitution Save</span>
                     <span>+</span><input type="text" class="num" name="attr_constitution_save_mod" value="0" placeholder="0" title="@{constitution_save_mod}">
                 </div>
@@ -4264,10 +4316,22 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                     <span data-i18n="wisdom-save-u">Wisdom Save</span>
                     <span>+</span><input type="text" class="num" name="attr_wisdom_save_mod" value="0" placeholder="0" title="@{wisdom_save_mod}">
                 </div>
-                <div class="row skill">
+				<div class="row skill">
+                    <span data-i18n="sanity-save-u">Sanity Save</span>
+                    <span>+</span><input type="text" class="num" name="attr_sanity_save_mod" value="0" placeholder="0" title="@{sanity_save_mod}">
+                </div>
+				<div class="row skill">
                     <span data-i18n="charisma-save-u">Charisma Save</span>
                     <span>+</span><input type="text" class="num" name="attr_charisma_save_mod" value="0" placeholder="0" title="@{charisma_save_mod}">
                 </div>
+				<div class="row skill">
+                    <span data-i18n="appeal-save-u">Appeal Save</span>
+                    <span>+</span><input type="text" class="num" name="attr_appeal_save_mod" value="0" placeholder="0" title="@{appeal_save_mod}">
+				</div>
+				<div class="row skill">
+                    <span data-i18n="reputation-save-u">Reputation Save</span>
+                    <span>+</span><input type="text" class="num" name="attr_reputation_save_mod" value="0" placeholder="0" title="@{reputation_save_mod}">
+				</div>
                 <div class="row">
                     <span data-i18n="death-save-mod:-u">DEATH SAVE MODIFIER:</span>
                     <input type="text" class="num" name="attr_death_save_mod" placeholder="0" value="0">
@@ -4357,6 +4421,11 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         <span data-i18n="religion-core">Religion <span>(Int)</span></span>
                         <span>+</span><input type="text" class="num" name="attr_religion_flat" value="0" placeholder="0" title="@{religion_flat}">
                     </div>
+					<div class="row skill" data-i18n-list-item="seduction">
+                        <select name="attr_seduction_type"><option value="1" selected="selected" data-i18n="normal">Normal</option><option value="2" data-i18n="expirtise">Expertise</option></select>
+                        <span data-i18n="seduction-core">Seduction <span>(App)</span></span>
+                        <span>+</span><input type="text" class="num" name="attr_seduction_flat" value="0" placeholder="0" title="@{seduction_flat}">
+                    </div>
                     <div class="row skill" data-i18n-list-item="sleight_of_hand">
                         <select name="attr_sleight_of_hand_type"><option value="1" selected="selected" data-i18n="normal">Normal</option><option value="2" data-i18n="expirtise">Expertise</option></select>
                         <span data-i18n="sleight_of_hand-core">Sleight of Hand <span>(Dex)</span></span>
@@ -4390,7 +4459,7 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
             <div class="general_options">
                 <div class="version">
                     <span data-i18n="version">v</span>
-                    <input type="text" name="attr_version" value="2.0">
+                    <input type="text" name="attr_version" value="1.1">
                 </div>
                 <div class="row">
                     <input type="checkbox" name="attr_npc" value="1">
@@ -7949,7 +8018,7 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                 return;
             }
             else if(v.custom_ac_flag === "1") {
-                getAttrs(["custom_ac_base","custom_ac_part1","custom_ac_part2","strength_mod","dexterity_mod","constitution_mod","intelligence_mod","wisdom_mod","charisma_mod"], function(b) {
+                getAttrs(["custom_ac_base","custom_ac_part1","custom_ac_part2","strength_mod","dexterity_mod","alacrity_mod","constitution_mod","intelligence_mod","wisdom_mod","sanity_mod","charisma_mod","reputation_mod","reputation_mod"], function(b) {
                     var base = isNaN(parseInt(b.custom_ac_base, 10)) === false ? parseInt(b.custom_ac_base, 10) : 10;
                     var part1attr = b.custom_ac_part1.toLowerCase();
                     var part2attr = b.custom_ac_part2.toLowerCase();
@@ -8093,11 +8162,15 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         update["spellcasting_ability"] = "0*";
                         if(!v.strength_save_prof || v.strength_save_prof != "(@{pb})" || !v.constitution_save_prof || v.constitution_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = "(@{pb})";
+							update["alacrity_save_prof"] = 0;
                             update["dexterity_save_prof"] = 0;
                             update["constitution_save_prof"] = "(@{pb})";
                             update["intelligence_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["wisdom_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Rage";
                         }
                         break;
@@ -8107,10 +8180,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.dexterity_save_prof || v.dexterity_save_prof != "(@{pb})" || !v.charisma_save_prof || v.charisma_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = "(@{pb})";
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = "(@{pb})";
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Bardic Inspiration";
                         }
                         break;
@@ -8123,7 +8200,11 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = "(@{pb})";
+							update["alacrity_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = "(@{pb})";
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Channel Divinity";
                         }
                         break;
@@ -8133,10 +8214,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.wisdom_save_prof || v.wisdom_save_prof != "(@{pb})" || !v.intelligence_save_prof || v.intelligence_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = 0;
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = "(@{pb})";
                             update["wisdom_save_prof"] = "(@{pb})";
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Wild Shape";
                         }
                         break;
@@ -8146,10 +8231,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.strength_save_prof || v.strength_save_prof != "(@{pb})" || !v.constitution_save_prof || v.constitution_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = "(@{pb})";
                             update["dexterity_save_prof"] = 0;
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = "(@{pb})";
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Second Wind";
                         }
                         break;
@@ -8159,10 +8248,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.strength_save_prof || v.strength_save_prof != "(@{pb})" || !v.dexterity_save_prof || v.dexterity_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = "(@{pb})";
                             update["dexterity_save_prof"] = "(@{pb})";
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Ki";
                         }
                         break;
@@ -8172,10 +8265,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.wisdom_save_prof || v.wisdom_save_prof != "(@{pb})" || !v.charisma_save_prof || v.charisma_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = 0;
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = "(@{pb})";
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = "(@{pb})";
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Channel Divinity";
                         }
                         break;
@@ -8185,10 +8282,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.strength_save_prof || v.strength_save_prof != "(@{pb})" || !v.dexterity_save_prof || v.dexterity_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = "(@{pb})";
                             update["dexterity_save_prof"] = "(@{pb})";
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                         }
                         break;
                     case "Rogue":
@@ -8197,10 +8298,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.intelligence_save_prof || v.intelligence_save_prof != "(@{pb})" || !v.dexterity_save_prof || v.dexterity_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = "(@{pb})";
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = "(@{pb})";
                             update["wisdom_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                         }
                         break;
                     case "Sorcerer":
@@ -8209,10 +8314,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.constitution_save_prof || v.constitution_save_prof != "(@{pb})" || !v.charisma_save_prof || v.charisma_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = 0;
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = "(@{pb})";
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = 0;
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = "(@{pb})";
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Sorcery Points";
                         }
                         break;
@@ -8222,10 +8331,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.wisdom_save_prof || v.wisdom_save_prof != "(@{pb})" || !v.charisma_save_prof || v.charisma_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = 0;
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = 0;
                             update["wisdom_save_prof"] = "(@{pb})";
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = "(@{pb})";
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                             update["class_resource_name"] = "Spell Slots";
                         }
                         break;
@@ -8235,10 +8348,14 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
                         if(!v.wisdom_save_prof || v.wisdom_save_prof != "(@{pb})" || !v.intelligence_save_prof || v.intelligence_save_prof != "(@{pb})") {
                             update["strength_save_prof"] = 0;
                             update["dexterity_save_prof"] = 0;
+							update["alacrity_save_prof"] = 0;
                             update["constitution_save_prof"] = 0;
                             update["intelligence_save_prof"] = "(@{pb})";
                             update["wisdom_save_prof"] = "(@{pb})";
+							update["sanity_save_prof"] = 0;
                             update["charisma_save_prof"] = 0;
+							update["appeal_save_prof"] = 0;
+                            update["reputation_save_prof"] = 0;
                         }
                         break;
                 }
@@ -8388,7 +8505,7 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
             callbacks.push( function() {update_initiative();} );
             callbacks.push( function() {update_tool("all");} );
             callbacks.push( function() {update_all_saves();} );
-            callbacks.push( function() {update_skills(["athletics", "acrobatics", "sleight_of_hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal_handling", "insight", "medicine", "perception", "survival","deception", "intimidation", "performance", "persuasion"]);} );
+            callbacks.push( function() {update_skills(["athletics", "acrobatics", "sleight_of_hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal_handling", "insight", "medicine", "perception", "survival","deception", "intimidation", "performance", "persuasion", "seduction"]);} );
  
             setAttrs(update, {silent: true}, function() {callbacks.forEach(function(callback) {callback(); })} );
         });
@@ -8616,9 +8733,9 @@ here is my updated 5e ogl sheet, which doesnt seem to work for some reason.
         });
     };
     var update_npc_saves = function() {
-        getAttrs(["npc_str_save_base","npc_dex_save_base","npc_con_save_base","npc_int_save_base","npc_wis_save_base","npc_cha_save_base"], function(v) {
+        getAttrs(["npc_str_save_base","npc_dex_save_base","npc_alc_save_base","npc_con_save_base","npc_int_save_base","npc_wis_save_base","npc_san_save_base","npc_cha_save_base","npc_app_save_base","npc_rep_save_base"], function(v) {
             var update = {};
-            var last_save = 0; var cha_save_flag = 0; var cha_save = ""; var wis_save_flag = 0; var wis_save = ""; var int_save_flag = 0; var int_save = ""; var con_save_flag = 0; var con_save = ""; var dex_save_flag = 0; var dex_save = ""; var str_save_flag = 0; var str_save = "";
+            var last_save = 0; var rep_save_flag = 0; var rep_save = ""; var app_save_flag = 0; var app_save = ""; var cha_save_flag = 0; var cha_save = ""; var san_save_flag = 0; var san_save = ""; var wis_save_flag = 0; var wis_save = ""; var int_save_flag = 0; var int_save = ""; var con_save_flag = 0; var con_save = ""; var alc_save_flag = 0; var alc_save = ""; var dex_save_flag = 0; var dex_save = ""; var str_save_flag = 0; var str_save = "";
             // 1 = Positive, 2 = Last, 3 = Negative, 4 = Last Negative
             if(v.npc_rep_save_base && v.npc_rep_save_base != "@{repuation_mod}") {rep_save = parseInt(v.npc_rep_save_base, 10); if(last_save === 0) {last_save = 1; rep_save_flag = rep_save < 0 ? 4 : 2;} else {rep_save_flag = rep_save < 0 ? 3 : 1;} } else {rep_save_flag = 0; rep_save = "";};
 			if(v.npc_app_save_base && v.npc_app_save_base != "@{appeal_mod}") {app_save = parseInt(v.npc_app_save_base, 10); if(last_save === 0) {last_save = 1; app_save_flag = app_save < 0 ? 4 : 2;} else {app_save_flag = app_save < 0 ? 3 : 1;} } else {app_save_flag = 0; app_save = "";};
